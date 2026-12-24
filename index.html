@@ -1,68 +1,397 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>Felix Schnabel</title>
-  <link href="style.css" rel="stylesheet">
-
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-
-  <!-- Fontawesome -->
-  <script src="https://kit.fontawesome.com/714ceafa79.js" crossorigin="anonymous"></script>
+  <meta name="description" content="Felix Schnabel, M.Sc. Informatics student at TUM and working student at Arlanis Reply. Integrations with MuleSoft and Salesforce, DevOps, programming languages and formal verification.">
+  <meta name="theme-color" content="#2a2b29">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Felix Schnabel">
+  <meta property="og:description" content="M.Sc. Informatics student at TUM and working student at Arlanis Reply.">
+  <meta property="og:url" content="https://gh.schnabel.dev/">
+  <meta property="og:image" content="https://gh.schnabel.dev/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The page opens in DataWeave and translates itself into English, once per session.
+    try {
+      if (!location.hash && !sessionStorage.introSeen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro');
+        setTimeout(() => document.documentElement.classList.remove('intro'), 3000);
+      }
+    } catch {}
+  </script>
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-  <div class="container">
-    <h1 class="text-center">
-      Welcome to Felix Schnabel's Website!
-    </h1>
-    <h2 class="text-center">Under Construction 🚧</h2>
-    <div class="row">
-      <div>Links</div>
-    </div>
-    <div class="row">
-      <div class="col-auto">
-        <a href="https://github.com/Shadow-Devil">
-          <i class="fa-brands fa-github"></i></a>
-      </div>
+  <a class="skip" href="#main">Skip to content</a>
 
-      <div class="col-auto">
-        <a href="https://www.linkedin.com/in/f-schnabel">
-          <i class="fa-brands fa-linkedin"></i>
-        </a>
-      </div>
-      <div class="col-auto">
-        <a href="https://open.spotify.com/user/11173173655">
-          <i class="fa-brands fa-spotify"></i>
-        </a>
-      </div>
-      <div class="col-auto">
-        <a href="https://discordapp.com/users/268027046037291019">
-          <i class="fa-brands fa-discord"></i>
-        </a>
-      </div>
-      <div class="col-auto">
-        <a href="mailto:fschnabel@eclipso.de">
-          <i class="fa-light fa-envelope"></i>
-        </a>
-      </div>
-      <div class="col-auto">
-        <a href="games">Webgames</a>
+  <header class="top">
+    <a class="top-name" href="./">Felix Schnabel</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#proofs">Proofs</a>
+      <a href="#advent">Advent of Code</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+  <div class="hero">
+    <div class="stage">
+      <div class="version version-en is-on" data-lang="en">
+        <h1>I’m <b data-k="n">Felix Schnabel</b>,</h1>
+        <p>an <b data-k="s">M.Sc. Informatics</b> student at <b data-k="u">TUM</b> in <b data-k="h">Munich</b>. As a <b data-k="r">working student</b> at <b data-k="c">Arlanis Reply</b>, I connect systems with <b data-k="m">MuleSoft</b> and <b data-k="f">Salesforce</b>.</p>
       </div>
     </div>
+
+    <img class="photo" src="assets/profile.webp" alt="Felix Schnabel outside a café, wearing glasses and a black T-shirt" width="849" height="849" fetchpriority="high">
+
+    <fieldset class="keys" hidden>
+      <legend>Read this in</legend>
+      <p class="keys-note" aria-live="polite"><b>Lime is me.</b> The rest is <span>English</span>.</p>
+      <div class="keys-row">
+        <label class="key key-en"><input type="radio" name="lang" value="en" checked><span class="cap"><span class="cap-en" aria-hidden="true">Aa</span>English</span></label>
+        <label class="key"><input type="radio" name="lang" value="dw"><span class="cap"><img src="assets/brands/dataweave.svg" alt="">DataWeave</span></label>
+        <label class="key"><input type="radio" name="lang" value="hs"><span class="cap"><img src="assets/brands/haskell.svg" alt="">Haskell</span></label>
+        <label class="key"><input type="radio" name="lang" value="bal"><span class="cap"><img src="assets/brands/ballerina.svg" alt="">Ballerina</span></label>
+        <label class="key"><input type="radio" name="lang" value="kt"><span class="cap"><img src="assets/brands/kotlin.svg" alt="">Kotlin</span></label>
+        <label class="key"><input type="radio" name="lang" value="java"><span class="cap"><img src="assets/brands/java.svg" alt="">Java</span></label>
+        <label class="key"><input type="radio" name="lang" value="groovy"><span class="cap"><img src="assets/brands/groovy.svg" alt="">Groovy</span></label>
+        <label class="key"><input type="radio" name="lang" value="rs"><span class="cap"><img src="assets/brands/rust.svg" alt="">Rust</span></label>
+        <label class="key"><input type="radio" name="lang" value="py"><span class="cap"><img src="assets/brands/python.svg" alt="">Python</span></label>
+        <label class="key"><input type="radio" name="lang" value="ts"><span class="cap"><img src="assets/brands/typescript.svg" alt="">TypeScript</span></label>
+        <label class="key"><input type="radio" name="lang" value="php"><span class="cap"><img src="assets/brands/php.svg" alt="">PHP</span></label>
+      </div>
+    </fieldset>
   </div>
-  <!--
-    Boogiebären, Arlanis, Bachelorthesis, Hackatum?, Advent of Code?, Ballerina
-    Create Progamming Language chart
-  -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"></script>
-</body>
 
+    <section class="work band-warm" id="work" aria-labelledby="work-title">
+      <div class="work-intro">
+        <h2 id="work-title">Integrations at Arlanis Reply</h2>
+        <div class="prose">
+          <p>Two systems rarely agree on what a contact looks like. One splits the name in two, the other wants a single field. Dates arrive in the wrong format, and “yes” arrives as text.</p>
+          <p>Working out why things don’t fit, and then making them fit, is the part of my job I like most.</p>
+          <p class="work-since"><img src="assets/brands/arlanis-reply.svg" alt="Arlanis Reply" width="170" height="57" loading="lazy"><span>Working student since April 2021</span></p>
+        </div>
+      </div>
+
+      <figure class="map">
+        <div class="map-head">
+          <p><img src="assets/brands/salesforce.svg" alt="" width="40" height="40" loading="lazy">Salesforce sends</p>
+          <p><img src="assets/brands/mulesoft.png" alt="" width="40" height="40" loading="lazy">MuleSoft translates</p>
+          <p>The other system gets</p>
+        </div>
+        <ol>
+          <li class="map-row map-row-merge">
+            <p class="map-from"><code>FirstName <b>"Ada"</b></code><code>LastName <b>"Lovelace"</b></code></p>
+            <span class="wire" aria-hidden="true"><i></i></span>
+            <p class="map-how">Two fields become one.<code>payload.FirstName ++ " " ++ payload.LastName</code></p>
+            <span class="wire" aria-hidden="true"><i></i></span>
+            <p class="map-to"><code>name <b>"Ada Lovelace"</b></code></p>
+          </li>
+          <li class="map-row">
+            <p class="map-from"><code>Birthdate <b>"1815-12-10"</b></code></p>
+            <span class="wire" aria-hidden="true"><i></i></span>
+            <p class="map-how">A date changes its format.<code>payload.Birthdate as Date as String {format: "dd.MM.yyyy"}</code></p>
+            <span class="wire" aria-hidden="true"><i></i></span>
+            <p class="map-to"><code>born <b>"10.12.1815"</b></code></p>
+          </li>
+          <li class="map-row">
+            <p class="map-from"><code>Newsletter__c <b>"true"</b></code></p>
+            <span class="wire" aria-hidden="true"><i></i></span>
+            <p class="map-how">Text becomes a real yes or no.<code>payload.Newsletter__c as Boolean</code></p>
+            <span class="wire" aria-hidden="true"><i></i></span>
+            <p class="map-to"><code>newsletter <b>true</b></code></p>
+          </li>
+          <li class="map-row">
+            <p class="map-from"><code>Languages__c <b>"en;fr"</b></code></p>
+            <span class="wire" aria-hidden="true"><i></i></span>
+            <p class="map-how">One string becomes a list.<code>payload.Languages__c splitBy ";"</code></p>
+            <span class="wire" aria-hidden="true"><i></i></span>
+            <p class="map-to"><code>languages <b>["en", "fr"]</b></code></p>
+          </li>
+        </ol>
+        <figcaption>
+          <span>The contact is made up, the problems are typical.</span>
+          <button class="button" type="button" data-replay hidden>Send it again</button>
+        </figcaption>
+      </figure>
+
+      <div class="work-more">
+        <div>
+          <h3>Pipelines</h3>
+          <p>I really enjoy DevOps. I’ve built pipelines for MuleSoft applications in three different CI systems, and took a DevOps course at university on top. I like it when a release is something nobody has to think about.</p>
+          <ul class="logos">
+            <li><img src="assets/brands/githubactions.svg" alt="" width="28" height="28" loading="lazy">GitHub Actions</li>
+            <li><img src="assets/brands/bitbucket.svg" alt="" width="28" height="28" loading="lazy">Bitbucket Pipelines</li>
+            <li><img src="assets/brands/jenkins.svg" alt="" width="28" height="28" loading="lazy">Jenkins</li>
+          </ul>
+        </div>
+        <div>
+          <h3>A Salesforce to Salesforce migration</h3>
+          <p>I helped plan and build a migration from one Salesforce system to another. My part was mostly DataWeave: transforming the data and checking that it still means the same thing on the other side.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects outside work</h2>
+
+      <article class="project">
+        <div class="project-text">
+          <h3><a href="https://muleflow.schnabel.dev/">MuleFlow</a></h3>
+          <p>An analyzer that reads a MuleSoft project the way a compiler would and shows, right in the editor, what is going to break. In this example the database returns a <b>status</b>, but the next step asks for a <b>state</b>.</p>
+          <p class="project-state">I’m still building it. It isn’t released yet.</p>
+        </div>
+        <pre class="console" tabindex="0" aria-label="MuleFlow finding a field that a database query never selected"><span class="dim">SELECT</span> id, customer_id, total, <b>status</b>
+<span class="dim">FROM</span> orders <span class="dim">WHERE</span> id = :id
+
+{ status: payload[0].<b class="wrong">state</b> }
+
+<span class="dim">Field 'state' is not declared of Row
+(known: id, customer_id, total, status).</span>
+Did you mean '<b>status</b>'?</pre>
+      </article>
+
+      <article class="project">
+        <div class="project-text">
+          <h3><a href="https://github.com/f-schnabel/weavecheck">weavecheck</a></h3>
+          <p>Property-based testing for DataWeave. It generates inputs from your types, runs the script on the real engine, and shrinks every failure to the smallest input that still breaks it.</p>
+        </div>
+        <pre class="console" tabindex="0" aria-label="weavecheck output for a script that fails when there is only one order"><span class="dim">$</span> uvx weavecheck transform.spec.dwl
+transform.spec.dwl
+  FAIL  runs without errors
+        <span class="dim">You called the function 'map' with these arguments:
+          1: Object ({id: "0", customer: null})</span>
+        minimal input:
+          <b>&lt;orders&gt;&lt;order&gt;&lt;id&gt;0&lt;/id&gt;&lt;customer&gt;&lt;/customer&gt;&lt;/order&gt;&lt;/orders&gt;</b></pre>
+      </article>
+
+      <article class="project">
+        <div class="project-text">
+          <h3><a href="https://www.boogie-baeren.de/">Boogie-Bären München</a></h3>
+          <p>I’ve volunteered in the IT team of this Munich dance club since 2021. I look after the website, built with PHP, Symfony and Contao, and connect it to the club’s member management. I also wrote the <a href="https://github.com/boogiebaeren/contao-google-sso-bundle">Contao bundle</a> that lets the team sign in with their Google accounts.</p>
+        </div>
+        <div class="plate"><img src="assets/brands/boogie-baeren.png" alt="Boogie-Bären logo" width="125" height="83" loading="lazy"></div>
+      </article>
+
+      <article class="project">
+        <div class="project-text">
+          <h3><a href="https://github.com/search?q=org%3Aballerina-platform+author%3Af-schnabel+is%3Apr+is%3Amerged&amp;type=pullrequests">Ballerina</a></h3>
+          <p>Ballerina is a programming language made for integration. I had <b>57</b> pull requests merged into the project, most of them in the compiler repository: Windows support, build tooling, and a lot of cleaning up.</p>
+        </div>
+        <ul class="merges" aria-label="Some of the merged pull requests">
+          <li><a href="https://github.com/ballerina-platform/ballerina-lang/pull/43482">Improve JSON to Record Conversion</a></li>
+          <li><a href="https://github.com/ballerina-platform/ballerina-lang/pull/43481">Add “proxy script” to be able to run bal in Windows Git Bash</a></li>
+          <li><a href="https://github.com/ballerina-platform/ballerina-lang/pull/42990">Install GraalVM in Windows pipeline and enable/fix tests on Windows</a></li>
+          <li><a href="https://github.com/ballerina-platform/ballerina-lang/pull/43392">Use Convention Plugins and Version Catalog</a></li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="project-text">
+          <h3><a href="https://github.com/f-schnabel/hogwarts-productivity-hub-bot">Hogwarts Productivity Hub</a></h3>
+          <p>A Discord bot and web dashboard for a Harry Potter themed study community. Time in voice channels earns points for your house. I forked it in August 2025 and have added about <b>800</b> commits since, in TypeScript with PostgreSQL.</p>
+        </div>
+        <figure class="points">
+          <div class="points-bar" aria-hidden="true"><span>5</span><span>2</span><span>2</span></div>
+          <figcaption>Three hours of studying: five points for the first hour, two for each one after. Nine for the house.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="project-text">
+          <h3><a href="https://mixxx-ci.schnabel.dev/">Mixxx CI queue</a></h3>
+          <p>Mixxx is open-source DJ software, and all its repositories share a handful of macOS build machines. This monitor shows which jobs are waiting for one, and for how long. It’s live, and the <a href="https://github.com/f-schnabel/mixxx-ci">source is on GitHub</a>.</p>
+        </div>
+        <figure class="queue">
+          <div class="queue-plot" role="img" aria-label="Area chart of macOS jobs waiting for a runner between 16 and 23 December 2026. The queue peaks at 67 jobs in the night to 19 December and is mostly empty from 20 December on.">
+            <svg viewBox="0 0 720 140" preserveAspectRatio="none" aria-hidden="true"><path class="queue-area" d="M0 68H1V64H3V66H5V82H6V84H7V86H8V88H11V90H12V92H14V94H17V90H21V80H22V88H23V102H24V104H27V106H28V108H29V110H36V118H37V110H38V112H39V114H40V116H41V118H42V122H48V124H49V126H54V138H55V140H60V116H62V112H63V118H64V122H65V126H66V130H68V126H70V134H71V140H78V136H79V140H83V132H84V124H87V120H89V118H90V120H91V116H92V114H93V110H95V102H98V98H99V90H104V86H106V76H108V80H109V82H110V86H111V92H112V94H113V92H114V94H116V96H117V100H118V102H119V104H122V116H123V118H124V120H125V106H126V102H127V98H128V92H129V94H131V72H134V68H135V62H137V76H139V82H140V84H141V78H142V76H143V68H144V72H145V74H146V78H148V80H149V82H150V84H151V86H153V88H155V80H156V82H157V84H158V86H160V72H167V74H168V76H171V78H173V82H174V98H175V114H176V120H177V128H178V124H179V134H180V140H211V138H212V134H214V128H215V114H216V116H217V110H219V128H220V126H221V118H222V108H223V112H224V116H225V118H227V114H228V116H229V114H230V116H231V118H233V106H234V104H235V96H236V86H238V78H239V64H240V60H241V32H242V22H243V16H244V18H245V22H246V24H247V28H248V6H249V10H250V8H252V6H253V14H254V20H256V28H257V32H258V40H259V46H260V50H261V54H262V58H263V64H264V70H265V72H266V74H267V78H268V82H269V86H270V80H271V86H272V90H274V98H275V102H276V110H277V112H278V114H280V104H281V110H282V112H283V116H284V120H286V128H287V134H288V140H299V138H300V140H304V134H306V140H347V136H348V140H355V138H356V136H357V140H358V124H359V128H360V134H361V138H362V140H397V136H398V138H399V140H402V136H403V134H404V140H407V136H408V138H409V140H414V132H415V136H416V140H426V138H427V140H432V138H433V140H437V136H438V140H454V138H455V136H456V140H459V136H460V132H461V134H462V138H463V140H475V138H476V140H482V126H483V122H484V128H485V136H486V140H488V132H489V136H490V134H491V136H492V140H500V138H501V134H502V136H503V140H504V138H505V140H512V138H513V140H567V130H568V136H569V140H586V136H587V140H593V136H595V138H596V132H597V136H598V140H600V138H601V136H602V138H603V140H605V136H607V140H618V138H619V140H620V128H621V134H622V140H628V132H629V138H633V140H654V138H657V140H667V132H668V128H672V132H674V134H675V138H676V140H694V136H695V140H720V140H0Z"/><path class="queue-line" d="M0 68H1V64H3V66H5V82H6V84H7V86H8V88H11V90H12V92H14V94H17V90H21V80H22V88H23V102H24V104H27V106H28V108H29V110H36V118H37V110H38V112H39V114H40V116H41V118H42V122H48V124H49V126H54V138H55V140H60V116H62V112H63V118H64V122H65V126H66V130H68V126H70V134H71V140H78V136H79V140H83V132H84V124H87V120H89V118H90V120H91V116H92V114H93V110H95V102H98V98H99V90H104V86H106V76H108V80H109V82H110V86H111V92H112V94H113V92H114V94H116V96H117V100H118V102H119V104H122V116H123V118H124V120H125V106H126V102H127V98H128V92H129V94H131V72H134V68H135V62H137V76H139V82H140V84H141V78H142V76H143V68H144V72H145V74H146V78H148V80H149V82H150V84H151V86H153V88H155V80H156V82H157V84H158V86H160V72H167V74H168V76H171V78H173V82H174V98H175V114H176V120H177V128H178V124H179V134H180V140H211V138H212V134H214V128H215V114H216V116H217V110H219V128H220V126H221V118H222V108H223V112H224V116H225V118H227V114H228V116H229V114H230V116H231V118H233V106H234V104H235V96H236V86H238V78H239V64H240V60H241V32H242V22H243V16H244V18H245V22H246V24H247V28H248V6H249V10H250V8H252V6H253V14H254V20H256V28H257V32H258V40H259V46H260V50H261V54H262V58H263V64H264V70H265V72H266V74H267V78H268V82H269V86H270V80H271V86H272V90H274V98H275V102H276V110H277V112H278V114H280V104H281V110H282V112H283V116H284V120H286V128H287V134H288V140H299V138H300V140H304V134H306V140H347V136H348V140H355V138H356V136H357V140H358V124H359V128H360V134H361V138H362V140H397V136H398V138H399V140H402V136H403V134H404V140H407V136H408V138H409V140H414V132H415V136H416V140H426V138H427V140H432V138H433V140H437V136H438V140H454V138H455V136H456V140H459V136H460V132H461V134H462V138H463V140H475V138H476V140H482V126H483V122H484V128H485V136H486V140H488V132H489V136H490V134H491V136H492V140H500V138H501V134H502V136H503V140H504V138H505V140H512V138H513V140H567V130H568V136H569V140H586V136H587V140H593V136H595V138H596V132H597V136H598V140H600V138H601V136H602V138H603V140H605V136H607V140H618V138H619V140H620V128H621V134H622V140H628V132H629V138H633V140H654V138H657V140H667V132H668V128H672V132H674V134H675V138H676V140H694V136H695V140H720"/></svg>
+            <span class="queue-peak" aria-hidden="true">67 waiting</span>
+          </div>
+          <div class="queue-days" aria-hidden="true"><span style="left:5.4%">Thu</span><span style="left:19.7%">Fri</span><span style="left:34%">Sat</span><span style="left:48.3%">Sun</span><span style="left:62.6%">Mon</span><span style="left:77%">Tue</span><span style="left:91.3%">Wed</span></div>
+          <figcaption>macOS jobs waiting for a runner, 16 to 23 December 2026.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="proofs band-lime" id="proofs" aria-labelledby="proofs-title">
+      <div class="proofs-text">
+        <h2 id="proofs-title">My bachelor thesis was about shorter proofs</h2>
+        <p>Isabelle is a proof assistant: you write a mathematical proof, and it checks every step. I took things that were already proven and looked for simpler ways to prove them.</p>
+        <p>I got there through several courses on program verification at TUM.</p>
+        <p class="proofs-logo"><img src="assets/brands/isabelle.png" alt="" width="48" height="45" loading="lazy">Isabelle</p>
+      </div>
+      <figure class="proof">
+        <div class="proof-switch" role="group" aria-label="Length of the proof" hidden>
+          <button type="button" aria-pressed="true" data-proof="long">11 lines</button>
+          <button type="button" aria-pressed="false" data-proof="short">1 line</button>
+        </div>
+        <div class="proof-code" tabindex="0" role="region" aria-label="Isabelle proof">
+          <pre class="proof-claim">lemma "∑{0..n::nat} = n * (n + 1) div 2"</pre>
+          <div class="proof-body" data-body="long"><pre>proof (induction n)
+  case 0
+  show ?case by simp
+next
+  case (Suc n)
+  have "∑{0..Suc n} = ∑{0..n} + Suc n" by simp
+  also have "… = n * (n + 1) div 2 + Suc n"
+    using Suc.IH by simp
+  also have "… = Suc n * (Suc n + 1) div 2" by simp
+  finally show ?case .
+qed</pre></div>
+          <div class="proof-body" data-body="short" hidden><pre>  by (induction n) auto</pre></div>
+        </div>
+        <figcaption>Adding up the numbers from 0 to n. A textbook example, not one from the thesis.</figcaption>
+      </figure>
+    </section>
+
+    <section class="habits" aria-label="Types and AI">
+      <div>
+        <h2>Types that rule out mistakes</h2>
+        <p>I like functional programming, Haskell most of all. My seminar paper was about GADTs, a way to put more of what you know about a program into its types.</p>
+        <pre class="console" tabindex="0" aria-label="Haskell example of a GADT"><span class="dim">data</span> Expr a <span class="dim">where</span>
+  Num  <span class="dim">::</span> Int  <span class="dim">-&gt;</span> Expr Int
+  Bool <span class="dim">::</span> Bool <span class="dim">-&gt;</span> Expr Bool
+  If   <span class="dim">::</span> Expr Bool <span class="dim">-&gt;</span> Expr a <span class="dim">-&gt;</span> Expr a <span class="dim">-&gt;</span> Expr a
+
+If (Num <b>3</b>) (Num <b>1</b>) (Num <b>2</b>)  <span class="dim">-- does not compile</span></pre>
+        <p class="note">A condition has to be a yes or a no. Haskell knows that <b>3</b> isn’t one before the program ever runs.</p>
+      </div>
+      <div>
+        <h2>AI writes, I check</h2>
+        <p>I use AI for coding, and I’m strict about verifying what comes out. I want to understand a change before I accept it, question what it assumes, and see it work.</p>
+        <p>The better the tools get, the easier it is to stop looking. I try not to.</p>
+        <ul class="logos">
+          <li><img src="assets/brands/claude.png" alt="" width="28" height="28" loading="lazy">Claude</li>
+          <li><img src="assets/brands/chatgpt.svg" alt="" width="28" height="28" loading="lazy">ChatGPT</li>
+          <li><img src="assets/brands/t3-code.png" alt="" width="28" height="28" loading="lazy">T3 Code</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="advent" id="advent" aria-labelledby="advent-title">
+      <div class="advent-intro">
+        <h2 id="advent-title">Advent of Code in five languages</h2>
+        <p>Every December there’s a new set of puzzles, and I like to solve them in a language I want to know better. These are my first-day solutions, shortened. In 2026 I’m <a href="https://github.com/f-schnabel/aoc2026">back with Python</a>.</p>
+      </div>
+      <div class="years">
+        <div class="years-tabs" role="tablist" aria-label="Year" aria-orientation="vertical" hidden>
+          <button role="tab" type="button" id="tab-2021" aria-controls="year-2021" aria-selected="false" tabindex="-1"><span>2021</span><img src="assets/brands/kotlin.svg" alt="" width="28" height="28" loading="lazy">Kotlin</button>
+          <button role="tab" type="button" id="tab-2022" aria-controls="year-2022" aria-selected="true"><span>2022</span><img src="assets/brands/dataweave.svg" alt="" width="28" height="28" loading="lazy">DataWeave</button>
+          <button role="tab" type="button" id="tab-2023" aria-controls="year-2023" aria-selected="false" tabindex="-1"><span>2023</span><img src="assets/brands/ballerina.svg" alt="" width="28" height="28" loading="lazy">Ballerina</button>
+          <button role="tab" type="button" id="tab-2024" aria-controls="year-2024" aria-selected="false" tabindex="-1"><span>2024</span><img class="plated" src="assets/brands/rust.svg" alt="" width="28" height="28" loading="lazy">Rust</button>
+          <button role="tab" type="button" id="tab-2025" aria-controls="year-2025" aria-selected="false" tabindex="-1"><span>2025</span><img src="assets/brands/python.svg" alt="" width="28" height="28" loading="lazy">Python</button>
+        </div>
+        <div class="years-panels">
+          <div class="year" id="year-2021" role="tabpanel" aria-labelledby="tab-2021">
+            <p>Count how often the sea floor gets deeper from one measurement to the next.</p>
+            <pre tabindex="0"><code data-hl="kt">private fun part1(input: List&lt;Int&gt;): Int =
+    input.windowed(2).count { (a, b) -&gt; a &lt; b }
+
+private fun part2(input: List&lt;Int&gt;): Int =
+    part1(input.windowed(3).map { it.sum() })</code></pre>
+            <a href="https://github.com/f-schnabel/Advent-of-Code-2021">All 2021 solutions in Kotlin</a>
+          </div>
+          <div class="year" id="year-2022" role="tabpanel" aria-labelledby="tab-2022">
+            <p>Find the elf carrying the most calories, then the top three.</p>
+            <pre tabindex="0"><code data-hl="dw">var parsed = payload splitBy "\n\n"
+    map (lines($) map $ as Number)
+var calories = parsed map sum($)
+---
+{
+    part1: max(calories),
+    part2: sum(calories orderBy -$ take 3),
+}</code></pre>
+            <a href="https://github.com/f-schnabel/aoc2022">All 2022 solutions in DataWeave</a>
+          </div>
+          <div class="year" id="year-2023" role="tabpanel" aria-labelledby="tab-2023">
+            <p>Take the first and last digit of every line and add them up.</p>
+            <pre tabindex="0"><code data-hl="bal">foreach var line in check io:fileReadLines("inputs/day01.txt") {
+    string nums = from string char in line
+        where int:fromString(char) !is error
+        select char;
+    sum += check int:fromString(nums[0] + nums[nums.length() - 1]);
+}
+return sum;</code></pre>
+            <a href="https://github.com/f-schnabel/aoc2023">All 2023 solutions in Ballerina</a>
+          </div>
+          <div class="year" id="year-2024" role="tabpanel" aria-labelledby="tab-2024">
+            <p>Sort two lists of numbers and add up the distances between them.</p>
+            <pre tabindex="0"><code data-hl="rs">let mut left = Vec::new();
+let mut right = Vec::new();
+
+for mut iter in read_lines_u32!(file_path) {
+    insert_sorted(&amp;mut left, iter.next().unwrap());
+    insert_sorted(&amp;mut right, iter.next().unwrap());
+}
+zip(left, right).map(|(a, b)| a.abs_diff(b)).sum()</code></pre>
+            <a href="https://github.com/f-schnabel/aoc2024">All 2024 solutions in Rust</a>
+          </div>
+          <div class="year" id="year-2025" role="tabpanel" aria-labelledby="tab-2025">
+            <p>Turn a safe’s dial left and right and count how often it stops at zero.</p>
+            <pre tabindex="0"><code data-hl="py">for line in lines:
+    direction, amount = line[0], int(line[1:])
+    if direction == 'L':
+        amount *= -1
+
+    dial += amount
+    rotations, dial = divmod(dial, 100)
+
+    if dial == 0:
+        result += 1</code></pre>
+            <a href="https://github.com/f-schnabel/aoc2025">All 2025 solutions in Python</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="education band-warm" id="education" aria-label="Education and certificates">
+      <div>
+        <h2>Education</h2>
+        <p class="school"><a href="https://www.tum.de/en/"><img src="assets/brands/tum.svg" alt="Technical University of Munich" width="96" height="50" loading="lazy"></a></p>
+        <dl class="record">
+          <div>
+            <dt>M.Sc. Informatics</dt>
+            <dd class="when">since 2024</dd>
+            <dd>TUM interdisciplinary project with Transforming Lives.</dd>
+          </div>
+          <div>
+            <dt>B.Sc. Informatics</dt>
+            <dd class="when">2019 to 2024</dd>
+            <dd>Thesis on proofs in Isabelle, seminar paper on GADTs, courses on DevOps and program verification.</dd>
+          </div>
+        </dl>
+      </div>
+      <div>
+        <h2>Certificates</h2>
+        <ul class="certs">
+          <li><img src="assets/brands/claude-associate.webp" alt="" width="44" height="44" loading="lazy"><span><a href="https://www.credly.com/badges/bd4320d8-f4fd-4505-a4fa-9841faa8298d"><b>Claude Certified Associate, Foundations</b></a>Anthropic</span></li>
+          <li><img src="assets/brands/salesforce.svg" alt="" width="44" height="44" loading="lazy"><span><a href="https://www.linkedin.com/in/f-schnabel/overlay/Certifications/2012593884/treasury?profileId=ACoAADe52yIBUEuExHcjJLuOqKi0tRQL4dMeBFk"><b>Agentforce Specialist</b></a>Salesforce</span></li>
+          <li><img src="assets/brands/ballerina.svg" alt="" width="44" height="44" loading="lazy"><span><a href="https://certification.choreolabs.com/certificate/CID-04394317"><b>Certified Ballerina Developer</b></a>WSO2, 2023</span></li>
+          <li><img src="assets/brands/mulesoft.png" alt="" width="44" height="44" loading="lazy"><span><a href="https://www.linkedin.com/in/f-schnabel/overlay/Certifications/783961594/treasury/?profileId=ACoAADe52yIBUEuExHcjJLuOqKi0tRQL4dMeBFk"><b>Certified Developer, Level 1</b></a>MuleSoft, 2022</span></li>
+        </ul>
+        <p class="certs-note">The Salesforce and MuleSoft ones are on LinkedIn, so you need to be signed in there.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <h2>Contact</h2>
+    <dl>
+      <div><dt>Email</dt><dd><a href="mailto:f.schnabel@tum.de">f.schnabel@tum.de</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/f-schnabel/">f-schnabel</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/f-schnabel">f-schnabel</a></dd></div>
+      <div><dt>Discord</dt><dd><a href="https://discord.com/users/268027046037291019">Profile</a></dd></div>
+      <div><dt>Spotify</dt><dd><a href="https://open.spotify.com/user/11173173655">Profile</a></dd></div>
+      <div><dt>Web games</dt><dd><a href="games/">Sudoku</a></dd></div>
+    </dl>
+  </footer>
+</body>
 </html>
